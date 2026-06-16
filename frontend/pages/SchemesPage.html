@@ -1,1 +1,126 @@
-<!DOCTYPE html><html><body><h1>Chit Schemes</h1><div id='schemes'></div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chit Schemes — Srinidhi Chits</title>
+  <meta name="description" content="Browse Srinidhi Chits' wide range of chit fund schemes. Find the perfect plan to grow your savings.">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .page-hero { min-height: 45vh; display: flex; align-items: center; padding-top: 90px; text-align: center; }
+    .schemes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .scheme-card { position: relative; overflow: hidden; }
+    .scheme-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--primary), var(--accent)); }
+    .scheme-amount { font-family: var(--font-display); font-size: 2rem; font-weight: 900; color: var(--primary-light); margin: 0.5rem 0; }
+    .scheme-meta { display: flex; gap: 1rem; margin: 1rem 0; flex-wrap: wrap; }
+    .scheme-badge { background: var(--bg-glass); border: 1px solid var(--border); border-radius: 50px; padding: 0.25rem 0.75rem; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }
+    .scheme-actions { display: flex; gap: 0.75rem; margin-top: 1.25rem; }
+    .placeholder-schemes { text-align: center; padding: 4rem 2rem; color: var(--text-muted); }
+    .placeholder-schemes .icon { font-size: 4rem; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="navbar-brand">🪷 Srinidhi Chits</a>
+      <ul class="navbar-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/pages/AboutPage.html">About</a></li>
+        <li><a href="/pages/GalleryPage.html">Gallery</a></li>
+        <li><a href="/pages/ContactPage.html">Contact</a></li>
+        <li><a href="/login.html" class="btn btn-primary" style="padding:0.5rem 1.25rem;">Login</a></li>
+      </ul>
+      <div class="navbar-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="hero-eyebrow" style="display:inline-flex; margin-bottom:1rem;"><span class="dot"></span> Investment Plans</div>
+      <h1 id="schemes-title" class="animate-on-scroll">Our Chit Schemes</h1>
+      <p style="max-width:560px; margin:1rem auto 0;" class="animate-on-scroll delay-1">
+        Choose from a wide range of flexible, secure, and rewarding chit fund plans designed for every financial goal.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <!-- CMS content block -->
+      <div id="schemes-content"></div>
+
+      <!-- Live schemes from DB -->
+      <div class="section-header animate-on-scroll" style="margin-top:1rem;">
+        <span class="eyebrow">Available Now</span>
+        <h2>Active Chit Plans</h2>
+        <p>All schemes are RBI-compliant and fully transparent.</p>
+      </div>
+
+      <div id="schemes-list" class="schemes-grid">
+        <div class="scheme-card card animate-on-scroll delay-1">
+          <p style="color:var(--text-muted); font-size:0.9rem;">Loading schemes…</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="justify-content:center;">
+        <span>© 2024 Srinidhi Chits. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (async function () {
+      try {
+        // Load CMS page content
+        const cms = await fetch('/api/cms.php').then(r => r.json());
+        const schemesPage = cms.pages.find(p => p.page_key === 'schemes');
+        if (schemesPage) {
+          if (schemesPage.title)   document.getElementById('schemes-title').innerText = schemesPage.title;
+          if (schemesPage.content) document.getElementById('schemes-content').innerHTML = schemesPage.content;
+        }
+
+        // Load live chit schemes from API (public endpoint - no auth needed for viewing)
+        const token = localStorage.getItem('token');
+        if (token) {
+          const chits = await fetch('/api/chits.php', {
+            headers: { 'Authorization': `Bearer ${token}` }
+          }).then(r => r.json());
+
+          const container = document.getElementById('schemes-list');
+          if (!chits || !chits.length) {
+            container.innerHTML = `<div class="placeholder-schemes"><div class="icon">📋</div><p>No schemes available at the moment.<br>Please check back soon.</p></div>`;
+          } else {
+            container.innerHTML = chits.map((c, i) => `
+              <div class="scheme-card card animate-on-scroll delay-${(i % 5) + 1}">
+                <h3>${c.name}</h3>
+                <div class="scheme-amount">₹${parseFloat(c.amount).toLocaleString('en-IN')}</div>
+                <p style="font-size:0.85rem;">${c.description || 'A secure and rewarding chit fund scheme.'}</p>
+                <div class="scheme-meta">
+                  <span class="scheme-badge">⏱ ${c.durationMonths} Months</span>
+                  <span class="scheme-badge">👥 ${c.membersCount} Members</span>
+                </div>
+                <div class="scheme-actions">
+                  <a href="/dashboard.html" class="btn btn-primary" style="font-size:0.85rem; padding:0.5rem 1.1rem;">Join Scheme</a>
+                  <button class="btn btn-outline" style="font-size:0.85rem; padding:0.5rem 1.1rem;">Learn More</button>
+                </div>
+              </div>
+            `).join('');
+          }
+        } else {
+          // Encourage login
+          document.getElementById('schemes-list').innerHTML = `
+            <div class="placeholder-schemes" style="grid-column:1/-1;">
+              <div class="icon">🔒</div>
+              <p>Please <a href="/login.html">log in</a> to view and join chit schemes.</p>
+            </div>`;
+        }
+      } catch (e) { console.error(e); }
+    })();
+  </script>
+  <script src="/js/animations.js"></script>
+</body>
+</html>

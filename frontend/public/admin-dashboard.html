@@ -1,7 +1,63 @@
 <!DOCTYPE html>
-<html><body>
-<h2>Admin Dashboard</h2>
-<div id="stats"></div>
-<div id="allChits"></div>
-<script src="js/admin-dashboard.js"></script>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Srinidhi Chits</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .dashboard-page { padding-top: 90px; min-height: 100vh; }
+    .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+    .stat-card { display: flex; align-items: center; gap: 1rem; }
+    .stat-icon { width: 56px; height: 56px; border-radius: var(--radius-sm); background: linear-gradient(135deg, var(--primary), var(--primary-dark)); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+    .data-table { width: 100%; border-collapse: collapse; background: var(--bg-glass); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .data-table th { background: rgba(124,58,237,0.2); padding: 0.75rem 1rem; text-align: left; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--primary-light); }
+    .data-table td { padding: 0.75rem 1rem; font-size: 0.9rem; border-top: 1px solid var(--border); color: var(--text-muted); }
+    .data-table tr:hover td { background: var(--bg-glass); color: var(--text); }
+    .section-title { margin-bottom: 1.5rem; font-size: 1.3rem; }
+    .admin-badge { background: linear-gradient(135deg, var(--accent), #D97706); color: #000; font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 50px; text-transform: uppercase; margin-left: 0.5rem; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <nav class="navbar" role="navigation">
+    <div class="container">
+      <a href="/" class="navbar-brand">🪷 Srinidhi Chits <span class="admin-badge">Admin</span></a>
+      <ul class="navbar-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/pages/SchemesPage.html">Schemes</a></li>
+        <li><button class="btn btn-outline" onclick="logout()" style="padding:0.4rem 1rem;cursor:pointer;">Logout</button></li>
+      </ul>
+      <div class="navbar-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <main class="dashboard-page">
+    <div class="container">
+      <div style="margin-bottom:2rem;">
+        <h1 style="font-size:2rem;">Admin Control Panel</h1>
+        <p>Manage chits, users, and system-wide statistics from here.</p>
+      </div>
+      <div class="dashboard-grid">
+        <div class="card stat-card animate-on-scroll delay-1">
+          <div class="stat-icon">📊</div>
+          <div><div class="stat-number" id="stats">—</div><div class="stat-label">Total Chits</div></div>
+        </div>
+      </div>
+      <div style="margin-top:2rem;" class="animate-on-scroll">
+        <h2 class="section-title">📋 All Chit Schemes</h2>
+        <div id="allChits"><div style="color:var(--text-muted);padding:1rem;">Loading…</div></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function logout() {
+      localStorage.removeItem('user');
+      localStorage.removeItem('token');
+      window.location.href = '/login.html';
+    }
+  </script>
+  <script src="/js/admin-dashboard.js"></script>
+  <script src="/js/animations.js"></script>
+</body>
+</html>

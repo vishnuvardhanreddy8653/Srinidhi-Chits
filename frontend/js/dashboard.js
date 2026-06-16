@@ -1,11 +1,33 @@
+async function loadData() {
+  const token = localStorage.getItem('token');
+  if (!token) { window.location.href = '/login.html'; return; }
+  const headers = { 'Authorization': `Bearer ${token}` };
 
-async function loadData(){
- const chits = await fetch('/api/chits.php').then(r=>r.json());
- const subs = await fetch('/api/subscriptions.php').then(r=>r.json());
- const pays = await fetch('/api/payments.php').then(r=>r.json());
+  try {
+    const [chits, subs, pays] = await Promise.all([
+      fetch('/api/chits.php',         { headers }).then(r => r.json()),
+      fetch('/api/subscriptions.php', { headers }).then(r => r.json()),
+      fetch('/api/payments.php',      { headers }).then(r => r.json())
+    ]);
 
- document.getElementById('chits').innerHTML='<pre>'+JSON.stringify(chits,null,2)+'</pre>';
- document.getElementById('subscriptions').innerHTML='<pre>'+JSON.stringify(subs,null,2)+'</pre>';
- document.getElementById('payments').innerHTML='<pre>'+JSON.stringify(pays,null,2)+'</pre>';
+    document.getElementById('totalChits').textContent = Array.isArray(chits) ? chits.length : 0;
+    document.getElementById('totalSubs').textContent  = Array.isArray(subs)  ? subs.length  : 0;
+    document.getElementById('totalPays').textContent  = Array.isArray(pays)  ? pays.length  : 0;
+
+    document.getElementById('chits').innerHTML = renderTable(
+      chits, ['id','name','amount','durationMonths','membersCount'],
+      ['ID', 'Name', 'Amount (₹)', 'Duration', 'Members']
+    );
+    document.getElementById('subscriptions').innerHTML = renderTable(
+      subs, ['id','chit_id','status','join_date'],
+      ['ID', 'Chit ID', 'Status', 'Joined On']
+    );
+    document.getElementById('payments').innerHTML = renderTable(
+      pays, ['id','subscription_id','amount','payment_date','status'],
+      ['ID', 'Subscription', 'Amount (₹)', 'Date', 'Status']
+    );
+  } catch(err) {
+    console.error('Error loading dashboard:', err);
+  }
 }
 loadData();

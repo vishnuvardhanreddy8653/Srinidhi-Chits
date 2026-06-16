@@ -1,5 +1,6 @@
 <?php
 require '../config/database.php';
+require '../auth/JwtHelper.php';
 $data=json_decode(file_get_contents('php://input'),true);
 
 $stmt=$pdo->prepare("SELECT * FROM users WHERE email=?");
@@ -12,9 +13,15 @@ if(!$user || !password_verify($data['password'],$user['password'])){
  exit;
 }
 
+$token = JwtHelper::generateToken([
+ 'id'=>$user['id'],
+ 'role'=>$user['role']
+]);
+
 echo json_encode([
  'id'=>$user['id'],
  'name'=>$user['name'],
  'email'=>$user['email'],
- 'role'=>$user['role']
+ 'role'=>$user['role'],
+ 'token'=>$token
 ]);

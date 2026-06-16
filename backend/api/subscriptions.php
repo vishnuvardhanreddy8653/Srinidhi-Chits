@@ -1,5 +1,6 @@
 <?php
 require_once '../config/database.php';
+require_once '../auth/AuthMiddleware.php';
 header('Content-Type: application/json');
 
 switch($_SERVER['REQUEST_METHOD']) {

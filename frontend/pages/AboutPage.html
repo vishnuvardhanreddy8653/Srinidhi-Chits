@@ -1,1 +1,120 @@
-<!DOCTYPE html><html><body><h1>About Srinidhi Chits</h1><p>Company information page.</p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — Srinidhi Chits</title>
+  <meta name="description" content="Learn about Srinidhi Chits — Telangana's most trusted chit fund company since 1985.">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .page-hero { min-height: 50vh; display: flex; align-items: center; padding-top: 90px; text-align: center; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin: 4rem 0; }
+    .about-image { aspect-ratio: 1; border-radius: var(--radius-lg); background: linear-gradient(135deg, rgba(124,58,237,0.3), rgba(91,33,182,0.5)); display: flex; align-items: center; justify-content: center; font-size: 6rem; border: 1px solid var(--border); }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--primary), var(--accent)); }
+    .timeline-item { position: relative; margin-bottom: 2rem; }
+    .timeline-item::before { content: ''; position: absolute; left: -2rem; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--primary-light); border: 2px solid var(--bg); box-shadow: 0 0 0 4px rgba(124,58,237,0.2); }
+    .timeline-year { font-size: 0.75rem; font-weight: 700; color: var(--primary-light); text-transform: uppercase; letter-spacing: 1px; }
+    .timeline-text { font-size: 0.9rem; margin-top: 0.25rem; }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="navbar-brand">🪷 Srinidhi Chits</a>
+      <ul class="navbar-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/pages/SchemesPage.html">Schemes</a></li>
+        <li><a href="/pages/GalleryPage.html">Gallery</a></li>
+        <li><a href="/pages/ContactPage.html">Contact</a></li>
+        <li><a href="/login.html" class="btn btn-primary" style="padding:0.5rem 1.25rem;">Login</a></li>
+      </ul>
+      <div class="navbar-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="hero-eyebrow" style="display:inline-flex; margin-bottom:1rem;"><span class="dot"></span> Our Story</div>
+      <h1 id="about-title" class="animate-on-scroll">About Srinidhi Chits</h1>
+      <p style="max-width:560px; margin:1rem auto 0;" class="animate-on-scroll delay-1">
+        Building financial trust across Telangana for over three decades.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="about-grid">
+        <div class="animate-fade-left">
+          <div class="about-image">🪷</div>
+        </div>
+        <div class="animate-fade-right">
+          <span class="section-header" style="text-align:left;">
+            <span class="eyebrow">Who We Are</span>
+          </span>
+          <div id="about-content" style="margin-top:1rem;">
+            <p>Srinidhi Chits is one of Telangana's leading chit fund companies, trusted by over 50,000 members. We have been delivering transparent, secure, and profitable chit fund services since 1985.</p>
+            <br>
+            <p>Our mission is to democratize financial savings, making it accessible and rewarding for every family across Telangana.</p>
+          </div>
+          <div style="margin-top:2rem;">
+            <a href="/register.html" class="btn btn-primary">Join Us Today</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="section-header animate-on-scroll" style="margin-top:4rem;">
+        <span class="eyebrow">Our Journey</span>
+        <h2>38+ Years of Trust</h2>
+      </div>
+      <div class="timeline animate-on-scroll" style="max-width:600px; margin:3rem auto 0;">
+        <div class="timeline-item">
+          <div class="timeline-year">1985</div>
+          <p class="timeline-text">Founded in Hyderabad with a vision to empower everyday families through chit funds.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1995</div>
+          <p class="timeline-text">Expanded to 5 branches across Telangana, crossing 10,000 active members.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2005</div>
+          <p class="timeline-text">Registered under the Chit Funds Act and received full regulatory compliance certification.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2015</div>
+          <p class="timeline-text">Launched digital payment portal, making it easier for members to manage subscriptions online.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2024</div>
+          <p class="timeline-text">Crossed 50,000 members and launched our full digital platform with real-time dashboards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="justify-content:center;">
+        <span>© 2024 Srinidhi Chits. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (async function() {
+      try {
+        const res = await fetch('/api/cms.php').then(r => r.json());
+        const about = res.pages.find(p => p.page_key === 'about');
+        if (about) {
+          if (about.title)   document.getElementById('about-title').innerText = about.title;
+          if (about.content) document.getElementById('about-content').innerHTML = about.content;
+        }
+      } catch(e) {}
+    })();
+  </script>
+  <script src="/js/animations.js"></script>
+</body>
+</html>

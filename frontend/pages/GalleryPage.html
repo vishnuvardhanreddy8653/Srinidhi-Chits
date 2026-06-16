@@ -1,1 +1,108 @@
-<!DOCTYPE html><html><body><h1>Gallery</h1><div id='gallery'></div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — Srinidhi Chits</title>
+  <meta name="description" content="Browse the Srinidhi Chits gallery — our events, branches, and community moments.">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .page-hero { min-height: 40vh; display: flex; align-items: center; padding-top: 90px; text-align: center; }
+    .gallery-filter { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .filter-btn { padding: 0.4rem 1.1rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: var(--bg-glass); color: var(--text-muted); transition: var(--transition); }
+    .filter-btn.active, .filter-btn:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="navbar-brand">🪷 Srinidhi Chits</a>
+      <ul class="navbar-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/pages/SchemesPage.html">Schemes</a></li>
+        <li><a href="/pages/AboutPage.html">About</a></li>
+        <li><a href="/pages/ContactPage.html">Contact</a></li>
+        <li><a href="/login.html" class="btn btn-primary" style="padding:0.5rem 1.25rem;">Login</a></li>
+      </ul>
+      <div class="navbar-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="hero-eyebrow" style="display:inline-flex; margin-bottom:1rem;"><span class="dot"></span> Our Moments</div>
+      <h1 class="animate-on-scroll">Gallery</h1>
+      <p style="max-width:500px; margin:1rem auto 0;" class="animate-on-scroll delay-1">
+        A glimpse into our events, branch offices, and the community we serve.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="gallery-filter animate-on-scroll">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Events</button>
+        <button class="filter-btn">Branches</button>
+        <button class="filter-btn">Team</button>
+      </div>
+
+      <div class="gallery-grid animate-on-scroll" id="gallery">
+        <!-- Placeholder cards shown until CMS loads -->
+        <div class="gallery-item" style="background: linear-gradient(135deg, rgba(124,58,237,0.3), rgba(91,33,182,0.5)); display:flex; align-items:center; justify-content:center;">
+          <div style="text-align:center;"><div style="font-size:3rem;">🖼️</div><p style="margin-top:0.5rem;font-size:0.85rem;color:var(--text-muted);">Loading gallery…</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="justify-content:center;">
+        <span>© 2024 Srinidhi Chits. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (async function() {
+      try {
+        const res = await fetch('/api/cms.php').then(r => r.json());
+        const galleryDiv = document.getElementById('gallery');
+        if (res.gallery && res.gallery.length > 0) {
+          let html = '';
+          res.gallery.forEach(img => {
+            html += `<div class="gallery-item animate-zoom"><img src="${img.image_url}" alt="${img.caption}" loading="lazy"><div class="gallery-caption"><p style="color:#fff;font-size:0.85rem;">${img.caption}</p></div></div>`;
+          });
+          galleryDiv.innerHTML = html;
+        } else {
+          // Show stylish placeholder grid
+          const placeholders = [
+            { emoji: '🏢', label: 'Head Office — Hyderabad' },
+            { emoji: '🤝', label: 'Member Awards 2023' },
+            { emoji: '🎉', label: 'Annual Day Celebration' },
+            { emoji: '📊', label: 'Financial Seminar 2024' },
+            { emoji: '🌿', label: 'Branch Opening — Warangal' },
+            { emoji: '👨‍👩‍👧‍👦', label: 'Community Outreach Program' },
+          ];
+          galleryDiv.innerHTML = placeholders.map(p =>
+            `<div class="gallery-item" style="background:linear-gradient(135deg,rgba(124,58,237,0.25),rgba(91,33,182,0.4)); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:0.5rem;">
+              <div style="font-size:3rem;">${p.emoji}</div>
+              <p style="font-size:0.8rem; color:var(--text-muted); text-align:center; padding:0 1rem;">${p.label}</p>
+            </div>`
+          ).join('');
+        }
+      } catch(e) {}
+    })();
+
+    // Filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+  <script src="/js/animations.js"></script>
+</body>
+</html>

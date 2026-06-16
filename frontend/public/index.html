@@ -1,20 +1,240 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Srinidhi Chits</title>
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Srinidhi Chits — Trusted Chit Fund Since 1985</title>
+  <meta name="description" content="Srinidhi Chits is Telangana's most trusted chit fund company. Join thousands of members who have grown their savings securely.">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-<header>
-<h1>Srinidhi Chits</h1>
-<nav>
-<a href="index.html">Home</a>
-<a href="login.html">Login</a>
-<a href="register.html">Register</a>
-</nav>
-</header>
-<div id="content">Loading chits...</div>
-<script src="js/app.js"></script>
+
+  <!-- Navbar -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="/" class="navbar-brand">🪷 Srinidhi Chits</a>
+      <ul class="navbar-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/pages/SchemesPage.html">Schemes</a></li>
+        <li><a href="/pages/AboutPage.html">About</a></li>
+        <li><a href="/pages/GalleryPage.html">Gallery</a></li>
+        <li><a href="/pages/ContactPage.html">Contact</a></li>
+        <li><a href="/login.html" class="btn btn-primary" style="padding:0.5rem 1.25rem;">Login</a></li>
+      </ul>
+      <div class="navbar-hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <!-- Text -->
+        <div class="hero-text">
+          <div class="hero-eyebrow"><span class="dot"></span> Telangana's #1 Chit Fund</div>
+          <h1 class="hero-title">
+            Grow Your <span class="gradient-text">Savings</span><br>with Srinidhi Chits
+          </h1>
+          <p class="hero-desc">
+            Join over 50,000 members who trust Srinidhi Chits for secure, transparent, and rewarding chit fund schemes across Telangana.
+          </p>
+          <div class="hero-cta">
+            <a href="/register.html" class="btn btn-primary">🚀 Join Now</a>
+            <a href="/pages/SchemesPage.html" class="btn btn-outline">View Schemes</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-number" data-target="50000" data-suffix="+">0+</div>
+              <div class="stat-label">Happy Members</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" data-target="38">0</div>
+              <div class="stat-label">Years of Trust</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" data-target="12">0</div>
+              <div class="stat-label">Branch Offices</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Telangana Map -->
+        <div class="map-container animate-zoom">
+          <div class="map-glow-ring"></div>
+          <svg class="telangana-svg" viewBox="0 0 400 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Map of Telangana with branch locations">
+            <defs>
+              <linearGradient id="mapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%"   stop-color="#7C3AED" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#5B21B6" stop-opacity="0.8"/>
+              </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- Stylized Telangana silhouette -->
+            <path class="state-shape" d="
+              M 200 30
+              C 250 25, 310 40, 350 80
+              C 375 110, 380 145, 370 180
+              C 360 210, 340 230, 355 265
+              C 365 290, 350 320, 320 340
+              C 295 358, 265 360, 245 375
+              C 225 388, 205 392, 190 388
+              C 170 382, 155 365, 140 350
+              C 118 327, 100 305, 90 280
+              C 78 252, 82 225, 70 200
+              C 58 175, 45 155, 50 125
+              C 55 98, 75 72, 100 55
+              C 130 36, 165 33, 200 30 Z
+            "/>
+
+            <!-- Branch Nodes — major Telangana cities -->
+            <!-- Hyderabad (capital) -->
+            <g class="map-node" filter="url(#glow)">
+              <circle class="outer" cx="195" cy="210" r="14" fill="rgba(245,158,11,0.2)" stroke="none"/>
+              <circle cx="195" cy="210" r="7" fill="#F59E0B" stroke="#FDE68A" stroke-width="2"/>
+              <text x="208" y="215" fill="#FDE68A" font-size="11" font-family="Inter,sans-serif" font-weight="600">Hyderabad</text>
+            </g>
+            <!-- Warangal -->
+            <g class="map-node" filter="url(#glow)">
+              <circle class="outer" cx="280" cy="160" r="12" fill="rgba(167,139,250,0.2)" stroke="none"/>
+              <circle cx="280" cy="160" r="5" fill="#A78BFA" stroke="#C4B5FD" stroke-width="2"/>
+              <text x="290" y="164" fill="#C4B5FD" font-size="10" font-family="Inter,sans-serif">Warangal</text>
+            </g>
+            <!-- Nizamabad -->
+            <g class="map-node" filter="url(#glow)">
+              <circle class="outer" cx="175" cy="100" r="12" fill="rgba(167,139,250,0.2)" stroke="none"/>
+              <circle cx="175" cy="100" r="5" fill="#A78BFA" stroke="#C4B5FD" stroke-width="2"/>
+              <text x="185" y="104" fill="#C4B5FD" font-size="10" font-family="Inter,sans-serif">Nizamabad</text>
+            </g>
+            <!-- Karimnagar -->
+            <g class="map-node" filter="url(#glow)">
+              <circle class="outer" cx="255" cy="115" r="12" fill="rgba(167,139,250,0.2)" stroke="none"/>
+              <circle cx="255" cy="115" r="5" fill="#A78BFA" stroke="#C4B5FD" stroke-width="2"/>
+              <text x="265" y="119" fill="#C4B5FD" font-size="10" font-family="Inter,sans-serif">Karimnagar</text>
+            </g>
+            <!-- Khammam -->
+            <g class="map-node" filter="url(#glow)">
+              <circle class="outer" cx="305" cy="265" r="12" fill="rgba(167,139,250,0.2)" stroke="none"/>
+              <circle cx="305" cy="265" r="5" fill="#A78BFA" stroke="#C4B5FD" stroke-width="2"/>
+              <text x="315" y="269" fill="#C4B5FD" font-size="10" font-family="Inter,sans-serif">Khammam</text>
+            </g>
+            <!-- Nalgonda -->
+            <g class="map-node" filter="url(#glow)">
+              <circle class="outer" cx="238" cy="285" r="12" fill="rgba(167,139,250,0.2)" stroke="none"/>
+              <circle cx="238" cy="285" r="5" fill="#A78BFA" stroke="#C4B5FD" stroke-width="2"/>
+              <text x="248" y="289" fill="#C4B5FD" font-size="10" font-family="Inter,sans-serif">Nalgonda</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="eyebrow">Why Choose Us</span>
+        <h2>Built for <span style="color:var(--primary-light)">your financial growth</span></h2>
+        <p>We combine decades of trust with modern transparency to deliver the best chit fund experience in Telangana.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card animate-on-scroll delay-1">
+          <div class="feature-icon">🔒</div>
+          <h3 class="feature-title">Fully Secure</h3>
+          <p class="feature-desc">RBI-compliant and SEBI-registered operations with real-time transaction transparency and security audits.</p>
+        </div>
+        <div class="feature-card animate-on-scroll delay-2">
+          <div class="feature-icon">💰</div>
+          <h3 class="feature-title">High Returns</h3>
+          <p class="feature-desc">Competitive dividend structures ensuring your money works harder than any fixed deposit scheme.</p>
+        </div>
+        <div class="feature-card animate-on-scroll delay-3">
+          <div class="feature-icon">📱</div>
+          <h3 class="feature-title">Digital First</h3>
+          <p class="feature-desc">Manage your chit subscriptions, payments, and statements from any device, anywhere, at any time.</p>
+        </div>
+        <div class="feature-card animate-on-scroll delay-4">
+          <div class="feature-icon">🤝</div>
+          <h3 class="feature-title">Dedicated Support</h3>
+          <p class="feature-desc">Our branches across Telangana and dedicated customer helpline ensure help is always within reach.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">🪷 Srinidhi Chits</div>
+          <p class="footer-desc">Telangana's most trusted chit fund company, growing savings for over 38 years.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/pages/SchemesPage.html">Schemes</a></li>
+            <li><a href="/pages/AboutPage.html">About Us</a></li>
+            <li><a href="/pages/GalleryPage.html">Gallery</a></li>
+            <li><a href="/pages/ContactPage.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="/login.html">Login</a></li>
+            <li><a href="/register.html">Register</a></li>
+            <li><a href="/pages/Dashboard.html">Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/pages/PrivacyPage.html">Privacy Policy</a></li>
+            <li><a href="/pages/TermsPage.html">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 Srinidhi Chits. All rights reserved.</span>
+        <span>Made with ❤️ in Telangana</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Buttons -->
+  <div class="floating-icons">
+    <button class="floating-btn floating-btn-chat" id="floatChat" aria-label="Open Chatbot">
+      💬
+      <span class="tooltip">Chat with us</span>
+    </button>
+    <button class="floating-btn floating-btn-top" id="floatTop" aria-label="Back to top">
+      ↑
+      <span class="tooltip">Back to top</span>
+    </button>
+  </div>
+
+  <!-- Chatbot Panel -->
+  <div class="chatbot-panel" id="chatbotPanel" role="dialog" aria-label="Chatbot">
+    <div class="chatbot-header">
+      <h4>💬 Srinidhi Assistant</h4>
+      <button class="chatbot-close" id="closeChatbot" aria-label="Close chat">✕</button>
+    </div>
+    <div class="chatbot-body" id="chatBody">
+      <div class="chat-message bot"><p>Hello! 👋 How can I help you today?</p></div>
+    </div>
+    <form class="chatbot-input" id="chatForm">
+      <input type="text" id="chatMessageInput" placeholder="Type a message…" autocomplete="off" required>
+      <button type="submit" aria-label="Send">➤</button>
+    </form>
+  </div>
+
+  <script src="/js/animations.js"></script>
 </body>
 </html>
