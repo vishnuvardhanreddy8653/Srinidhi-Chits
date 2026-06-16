@@ -1,0 +1,9 @@
+
+export async function sendMessage(message){
+ const res = await fetch('/api/chatbot.php',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body: JSON.stringify({message})
+ });
+ return await res.json();
+}

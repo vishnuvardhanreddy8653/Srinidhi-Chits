@@ -1,0 +1,21 @@
+
+CREATE TABLE page_content(
+ id BIGINT PRIMARY KEY AUTO_INCREMENT,
+ page_key VARCHAR(100),
+ title VARCHAR(255),
+ content LONGTEXT
+);
+
+CREATE TABLE gallery_images(
+ id BIGINT PRIMARY KEY AUTO_INCREMENT,
+ image_url VARCHAR(500),
+ caption VARCHAR(255)
+);
+
+CREATE TABLE branches(
+ id BIGINT PRIMARY KEY AUTO_INCREMENT,
+ name VARCHAR(255),
+ address TEXT,
+ phone VARCHAR(50),
+ email VARCHAR(255)
+);
